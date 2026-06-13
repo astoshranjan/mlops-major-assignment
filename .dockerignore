@@ -1,0 +1,11 @@
+.git
+.github
+k8s
+__pycache__/
+*.pyc
+*.md
+.gitignore
+.venv
+venv
+savedmodel.pth
+scikit_learn_data/

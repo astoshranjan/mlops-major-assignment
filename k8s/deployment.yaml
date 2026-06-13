@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: olivetti-faces-app
+  labels:
+    app: olivetti-faces-app
+spec:
+  replicas: 3                      # 3 replicas always running
+  selector:
+    matchLabels:
+      app: olivetti-faces-app
+  template:
+    metadata:
+      labels:
+        app: olivetti-faces-app
+    spec:
+      containers:
+        - name: olivetti-faces-app
+          # Replace <DOCKERHUB_USERNAME> with your Docker Hub username.
+          image: <DOCKERHUB_USERNAME>/olivetti-faces-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
