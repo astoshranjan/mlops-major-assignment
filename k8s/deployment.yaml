@@ -17,7 +17,7 @@ spec:
       containers:
         - name: olivetti-faces-app
           # Replace <DOCKERHUB_USERNAME> with your Docker Hub username.
-          image: <DOCKERHUB_USERNAME>/olivetti-faces-app:latest
+          image: astoshranjan/olivetti-faces-app:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
